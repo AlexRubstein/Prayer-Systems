@@ -1,0 +1,54 @@
+// Missionary Prayer Management System - Prisma Schema
+// SQLite does not support native enums; we use String and validate in app.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   // PRAYER_PARTNER | MISSIONARY | STAFF
+  region    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  prayerRequestsAsAuthor PrayerRequest[] @relation("Author")
+  prayerUpdates          PrayerUpdate[]
+}
+
+model PrayerRequest {
+  id            String   @id @default(cuid())
+  title         String
+  content       String
+  region        String
+  category      String   // HEALTH | FAMILY | MINISTRY | etc.
+  urgency       String   // LOW | NORMAL | HIGH | CRITICAL
+  status        String   @default("SUBMITTED") // SUBMITTED | APPROVED | REJECTED | ARCHIVED
+  isPublished   Boolean  @default(false)
+  isConfidential Boolean @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  authorId String
+  author   User           @relation("Author", fields: [authorId], references: [id], onDelete: Cascade)
+  updates  PrayerUpdate[]
+}
+
+model PrayerUpdate {
+  id         String   @id @default(cuid())
+  content    String
+  isAnswered Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  requestId String
+  request   PrayerRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}

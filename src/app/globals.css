@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palette */
+  --platinum: #F0F0F0;
+  --ink-black: #081E2D;
+  --white: #FFFFFF;
+  --dark-wine: #732624ff;
+
+  /* Semantic mapping */
+  --bg: var(--platinum);
+  --surface: var(--platinum);
+  --card-bg: var(--white);
+  --border: rgba(8, 30, 45, 0.2);
+  --text: var(--ink-black);
+  --muted: #4a5f73;
+  --accent: var(--dark-wine);
+  --accent-soft: rgba(115, 38, 36, 0.12);
+  --success: #166534;
+  --warning: #a16207;
+  --danger: #b91c1c;
+  --urgency-low: #166534;
+  --urgency-normal: #1e40af;
+  --urgency-high: #a16207;
+  --urgency-critical: #b91c1c;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Remove focus ring on map regions/dots so no orange frame when clicking */
+[aria-label*="prayer request"]:focus,
+[aria-label*="Prayer request"]:focus,
+.map-dot:focus,
+.map-dot:focus-visible,
+svg path[role="button"]:focus,
+svg path[role="button"]:focus-visible,
+svg g[role="button"]:focus,
+svg g[role="button"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-[var(--border)] p-5 shadow-sm;
+    background: var(--card-bg);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-[var(--dark-wine)] focus:ring-offset-2 focus:ring-offset-[var(--platinum)];
+  }
+  .btn-primary {
+    @apply btn text-white hover:opacity-90;
+    background: var(--dark-wine);
+  }
+  .btn-secondary {
+    @apply btn border border-[var(--border)] bg-transparent text-[var(--text)] hover:bg-[var(--accent-soft)];
+  }
+  .btn-ghost {
+    @apply btn text-[var(--muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--text)];
+  }
+  .input {
+    @apply w-full rounded-lg border border-[var(--border)] px-3 py-2 placeholder-[var(--muted)] focus:border-[var(--dark-wine)] focus:outline-none focus:ring-1 focus:ring-[var(--dark-wine)];
+    background: var(--white);
+    color: var(--ink-black);
+  }
+  select.input {
+    background: var(--ink-black);
+    color: var(--white);
+  }
+  select.input.input--white {
+    background: var(--white);
+    color: var(--ink-black);
+  }
+  .input option {
+    background: var(--ink-black);
+    color: var(--white);
+  }
+  select.input.input--white option {
+    background: var(--white);
+    color: var(--ink-black);
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-[var(--muted)];
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}
+
+.badge-urgency-low { background: rgba(22, 101, 52, 0.2); color: var(--urgency-low); }
+.badge-urgency-normal { background: rgba(30, 64, 175, 0.2); color: var(--urgency-normal); }
+.badge-urgency-high { background: rgba(161, 98, 7, 0.2); color: var(--urgency-high); }
+.badge-urgency-critical { background: rgba(185, 28, 28, 0.2); color: var(--urgency-critical); }
+
+.badge-status-submitted { background: rgba(161, 98, 7, 0.2); color: var(--warning); }
+.badge-status-approved { background: rgba(22, 101, 52, 0.2); color: var(--success); }
+.badge-status-rejected { background: rgba(185, 28, 28, 0.2); color: var(--danger); }
+.badge-status-archived { background: rgba(74, 95, 115, 0.3); color: var(--muted); }
+
+.card-confidential {
+  background: rgba(115, 38, 36, 0.08);
+  border-color: rgba(115, 38, 36, 0.4);
+}
+.card-confidential:hover {
+  border-color: rgba(115, 38, 36, 0.6);
+}
