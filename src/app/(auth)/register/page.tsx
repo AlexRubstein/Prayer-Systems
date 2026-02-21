@@ -123,7 +123,7 @@ export default function RegisterPage() {
             />
           </div>
           <button type="submit" className="btn-primary w-full" disabled={loading}>
-            {loading ? "Creating account…" : "Register"}
+            {loading ? "Creating account..." : "Register"}
           </button>
         </form>
         <p className="mt-4 text-center text-sm text-[var(--muted)]">

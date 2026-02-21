@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   const bodyRows = requests.map((r) => {
     let requestText = `${r.title}\n\n${r.content}`;
     if (r.updates.length > 0) {
-      requestText += "\n\n— Updates —\n";
+      requestText += "\n\n-- Updates --\n";
       requestText += r.updates
         .map(
           (u) =>

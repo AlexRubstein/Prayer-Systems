@@ -97,10 +97,10 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
                 <li key={u.id} className="card border-l-4 border-l-[var(--dark-wine)]">
                   <p className={u.isAnswered ? "text-[var(--success)]" : ""}>
                     {u.content}
-                    {u.isAnswered && " ✓ Answered"}
+                    {u.isAnswered && " Answered"}
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted)]">
-                    {u.author.name} · {new Date(u.createdAt).toLocaleString()}
+                    {u.author.name} - {new Date(u.createdAt).toLocaleString()}
                   </p>
                 </li>
               ))}

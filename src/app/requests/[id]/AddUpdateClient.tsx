@@ -43,7 +43,7 @@ export function AddUpdateClient({ requestId }: { requestId: string }) {
         value={content}
         onChange={(e) => setContent(e.target.value)}
         required
-        placeholder="Share an update or answered prayer…"
+        placeholder="Share an update or answered prayer..."
       />
       <label className="flex items-center gap-2 text-sm">
         <input
@@ -54,7 +54,7 @@ export function AddUpdateClient({ requestId }: { requestId: string }) {
         Mark as answered prayer
       </label>
       <button type="submit" className="btn-primary" disabled={loading}>
-        {loading ? "Saving…" : "Add update"}
+        {loading ? "Saving..." : "Add update"}
       </button>
     </form>
   );

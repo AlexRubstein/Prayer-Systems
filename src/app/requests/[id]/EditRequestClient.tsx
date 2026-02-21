@@ -144,7 +144,7 @@ export function EditRequestClient({ request }: { request: Request }) {
       </label>
       <div className="flex gap-2">
         <button type="submit" className="btn-primary" disabled={loading}>
-          {loading ? "Saving…" : "Save changes"}
+          {loading ? "Saving..." : "Save changes"}
         </button>
         <button
           type="button"
