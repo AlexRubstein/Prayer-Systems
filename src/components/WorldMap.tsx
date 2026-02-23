@@ -141,7 +141,7 @@ export function WorldMap({
       {selectedRegion && (
         <p className="mt-2 text-center text-sm text-[var(--muted)]">
           Showing requests in <strong className="text-[var(--ink-black)]">{selectedRegion}</strong>
-          {" · "}
+          {" - "}
           <button
             type="button"
             onClick={() => onRegionClick("")}

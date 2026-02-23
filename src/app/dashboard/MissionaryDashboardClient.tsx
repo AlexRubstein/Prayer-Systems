@@ -42,9 +42,9 @@ export function MissionaryDashboardClient() {
       )}
 
       {loading ? (
-        <p className="text-[var(--muted)]">Loading…</p>
+        <p className="text-[var(--muted)]">Loading...</p>
       ) : requests.length === 0 ? (
-        <p className="text-[var(--muted)]">You haven’t submitted any prayer requests yet.</p>
+        <p className="text-[var(--muted)]">You haven't submitted any prayer requests yet.</p>
       ) : (
         <ul className="space-y-4">
           {requests.map((req) => (
@@ -182,7 +182,7 @@ function CreateRequestForm({
       </label>
       <div className="flex gap-2">
         <button type="submit" className="btn-primary" disabled={loading}>
-          {loading ? "Submitting…" : "Submit for review"}
+          {loading ? "Submitting..." : "Submit for review"}
         </button>
         <button type="button" className="btn-secondary" onClick={onCancel}>
           Cancel

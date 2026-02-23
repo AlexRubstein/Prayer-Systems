@@ -72,7 +72,7 @@ export default function LoginPage() {
             />
           </div>
           <button type="submit" className="btn-primary w-full" disabled={loading}>
-            {loading ? "Signing in…" : "Sign in"}
+            {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
         <p className="mt-4 text-center text-sm text-[var(--muted)]">

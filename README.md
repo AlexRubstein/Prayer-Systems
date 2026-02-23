@@ -4,11 +4,11 @@ A full-stack web application for collecting, organizing, and sharing prayer requ
 
 ## Features
 
-- **Prayer requests** — Feed-style posts with title, content, missionary, region, category, urgency, status, and confidentiality
-- **Prayer updates** — Chronological history of updates and answered prayers per request
-- **Three roles** — Prayer Partner, Missionary, Staff — with role-specific UIs and permissions
-- **Validation & security** — Zod validation, bcrypt password hashing, JWT sessions, edit restrictions (e.g. missionaries cannot edit after approval)
-- **Excel export** — Staff can download filtered prayer requests as `.xlsx`
+- **Prayer requests** - Feed-style posts with title, content, missionary, region, category, urgency, status, and confidentiality
+- **Prayer updates** - Chronological history of updates and answered prayers per request
+- **Three roles** - Prayer Partner, Missionary, Staff - with role-specific UIs and permissions
+- **Validation & security** - Zod validation, bcrypt password hashing, JWT sessions, edit restrictions (e.g. missionaries cannot edit after approval)
+- **PDF export** - Staff can download selected prayer requests as a `.pdf`
 
 ## Roles
 
@@ -16,7 +16,7 @@ A full-stack web application for collecting, organizing, and sharing prayer requ
 |-----------------|--------------|
 | **Prayer Partner** | View filterable feed of approved, published requests; sort by missionary, region, urgency, category, date; see update history |
 | **Missionary**  | Create and manage own requests; add updates; track approval status; edit only while status is SUBMITTED |
-| **Staff**       | Review submissions; approve/reject; publish/unpublish; archive; export to Excel with filters (status, missionary, region, category, urgency) |
+| **Staff**       | Review submissions; approve/reject; publish/unpublish; archive; export selected requests to PDF |
 
 ## Setup
 
@@ -30,8 +30,8 @@ A full-stack web application for collecting, organizing, and sharing prayer requ
 
    Copy `.env.example` to `.env` and set:
 
-   - `DATABASE_URL` — e.g. `file:./dev.db` for SQLite
-   - `JWT_SECRET` — long random string (min 32 chars recommended)
+   - `DATABASE_URL` - e.g. `file:./dev.db` for SQLite
+   - `JWT_SECRET` - long random string (min 32 chars recommended)
 
 3. **Database**
 
@@ -53,22 +53,22 @@ A full-stack web application for collecting, organizing, and sharing prayer requ
 
 After `npm run db:seed`, you can sign in as:
 
-- **Prayer Partner** — `partner@example.com` / `password123`
-- **Missionary** — `missionary@example.com` / `password123`
-- **Staff** — `staff@example.com` / `password123`
+- **Prayer Partner** - `partner@example.com` / `password123`
+- **Missionary** - `missionary@example.com` / `password123`
+- **Staff** - `staff@example.com` / `password123`
 
 ## Scripts
 
-- `npm run dev` — Start dev server
-- `npm run build` — Production build
-- `npm run start` — Start production server
-- `npm run db:generate` — Generate Prisma client
-- `npm run db:push` — Push schema to DB (no migrations)
-- `npm run db:seed` — Seed database
+- `npm run dev` - Start dev server
+- `npm run build` - Production build
+- `npm run start` - Start production server
+- `npm run db:generate` - Generate Prisma client
+- `npm run db:push` - Push schema to DB (no migrations)
+- `npm run db:seed` - Seed database
 
 ## Tech stack
 
 - **Next.js 14** (App Router), **React 18**, **TypeScript**
 - **Prisma** + **SQLite**
 - **Tailwind CSS**
-- **Zod** (validation), **bcryptjs** (passwords), **jose** (JWT), **xlsx** (Excel export)
+- **Zod** (validation), **bcryptjs** (passwords), **jose** (JWT), **jspdf** (PDF export)

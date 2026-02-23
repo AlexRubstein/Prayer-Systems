@@ -182,14 +182,14 @@ export function PrayerFeedClient() {
               className="btn-secondary"
               onClick={() => setOrder((o) => (o === "asc" ? "desc" : "asc"))}
             >
-              {order === "desc" ? "↓" : "↑"}
+              {order === "desc" ? "v" : "^"}
             </button>
           </div>
         </div>
       </div>
 
       {loading ? (
-        <p className="text-[var(--muted)]">Loading…</p>
+        <p className="text-[var(--muted)]">Loading...</p>
       ) : requests.length === 0 ? (
         <p className="text-[var(--muted)]">
           {feedTab === "answered" ? "No answered prayers match your filters." : "No prayer requests match your filters."}
@@ -226,7 +226,7 @@ export function PrayerFeedClient() {
                 className="btn-ghost -mt-1 shrink-0 rounded p-1 text-[var(--muted)] hover:bg-[var(--accent-soft)]"
                 aria-label="Close"
               >
-                ×
+                x
               </button>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -242,7 +242,7 @@ export function PrayerFeedClient() {
             </p>
             <p className="mt-3 text-xs text-[var(--muted)]">
               {quickViewRequest.author?.name}
-              {quickViewRequest.region && ` · ${quickViewRequest.region}`}
+              {quickViewRequest.region && ` - ${quickViewRequest.region}`}
             </p>
             <div className="mt-4 flex gap-3">
               <a

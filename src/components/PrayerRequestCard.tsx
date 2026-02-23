@@ -96,8 +96,8 @@ export function PrayerRequestCard({
               <li key={u.id} className="text-sm">
                 <span className={u.isAnswered ? "text-[var(--success)]" : ""}>
                   {u.content.slice(0, 120)}
-                  {u.content.length > 120 ? "…" : ""}
-                  {u.isAnswered && " ✓ Answered"}
+                  {u.content.length > 120 ? "..." : ""}
+                  {u.isAnswered && " Answered"}
                 </span>
               </li>
             ))}

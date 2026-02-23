@@ -200,7 +200,7 @@ export function StaffDashboardClient() {
       </div>
 
       {loading ? (
-        <p className="text-[var(--muted)]">Loading…</p>
+        <p className="text-[var(--muted)]">Loading...</p>
       ) : requests.length === 0 ? (
         <p className="text-[var(--muted)]">
           {activeTab === "archived" && "No archived requests."}
@@ -360,7 +360,7 @@ function StaffActions({
         onClick={deleteRequest}
         disabled={loading || deleting}
       >
-        {deleting ? "Deleting…" : "Delete"}
+        {deleting ? "Deleting..." : "Delete"}
       </button>
     </div>
   );
